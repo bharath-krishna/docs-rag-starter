@@ -1,0 +1,33 @@
+# Hostnames are placeholders; the overlay sets the real ones.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: docs-rag-web
+spec:
+  ingressClassName: haproxy
+  rules:
+    - host: docs.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: docs-rag-web, port: {name: http}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: docs-rag-api
+  annotations:
+    # /chat streams the answer (Server-Sent Events); don't cut long answers off.
+    haproxy.org/timeout-server: "300s"
+spec:
+  ingressClassName: haproxy
+  rules:
+    - host: docs-api.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: docs-rag-api, port: {name: http}}

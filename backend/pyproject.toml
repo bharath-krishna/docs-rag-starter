@@ -1,0 +1,20 @@
+[project]
+name = "docs-rag-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "chromadb>=0.5",
+    "python-frontmatter>=1.1",
+    "python-dotenv>=1.0",
+    "openai>=1.40",
+    "google-genai>=1.0",  # only needed for LLM_PROVIDER=gemini or EMBEDDINGS=gemini
+]
+
+[tool.uv]
+# onnxruntime (via chromadb) dropped Intel-macOS wheels in recent releases;
+# make the resolver pick versions that still install on x86_64 Macs.
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]

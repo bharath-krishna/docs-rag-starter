@@ -1,0 +1,34 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+# deploy.sh rewrites newTag on every release.
+images:
+  - name: docs-rag-api
+    newName: registry.krishb.in/docs-rag/api
+    newTag: 20261210-094832
+  - name: docs-rag-web
+    newName: registry.krishb.in/docs-rag/web
+    newTag: 20261210-094832
+
+configMapGenerator:
+  - name: docs-rag-api-config
+    behavior: merge
+    envs: [api.env]
+
+# The docs-rag-api-secrets Secret (LLM_API_KEY) is not generated here so the key never
+# sits in a file; deploy.sh creates it from the LLM_API_KEY environment variable.
+
+patches:
+  - target: {kind: Ingress, name: docs-rag-web}
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: docs-rag.krishb.in
+  - target: {kind: Ingress, name: docs-rag-api}
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: docs-rag-api.krishb.in

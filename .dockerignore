@@ -1,0 +1,8 @@
+**/node_modules
+**/.venv
+**/.chroma
+**/__pycache__
+**/.env
+website/build
+website/.docusaurus
+deploy/k8s

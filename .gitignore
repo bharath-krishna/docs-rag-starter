@@ -1,0 +1,7 @@
+node_modules/
+build/
+.docusaurus/
+.venv/
+.chroma/
+.env
+__pycache__/

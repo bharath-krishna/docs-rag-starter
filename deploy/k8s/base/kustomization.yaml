@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: docs-rag
+
+labels:
+  - pairs:
+      app.kubernetes.io/name: docs-rag
+    includeSelectors: true
+
+resources:
+  - namespace.yaml
+  - api.yaml
+  - web.yaml
+  - ingress.yaml
+
+configMapGenerator:
+  - name: docs-rag-api-config
+    envs: [api.env]
